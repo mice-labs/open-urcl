@@ -43,13 +43,13 @@ version is still open (urcl-ypp).
 ## Amendments
 
 - 2027-01-01: OpenURCL moved from urcl to this repo, as of urcl commit 141e577, with no
-  history carried over. The decision text above no longer says it stays in urcl for now. The
-  reasons: room for tooling and a CLI specific to OpenURCL, and to make way for a second
-  Schema format, defined in Smithy, which gets a repo of its own. The name, the file name
-  and the root field `openurcl` are unchanged, and `openurcl` stays `"0.1"`. Label, Shape
-  and Status node, which urcl's glossary kept under a heading for OpenURCL, are defined in
-  this repo's `GLOSSARY.md` instead. The links from
-  `OPENURCL.md` to URCL's documents are pinned to that commit until urcl-ypp gives the
-  Specification a version (open-urcl-8zb).
+  history carried over (open-urcl-8zb). The decision text above no longer says it stays in
+  urcl for now. The reasons: room for tooling and a CLI specific to OpenURCL, and to make
+  way for a second Schema format, defined in Smithy, which gets a repo of its own. The
+  name, the file name and the root field `openurcl` are unchanged, and `openurcl` stays
+  `"0.1"`. Label, Shape and Status node, which urcl's glossary kept under a heading for
+  OpenURCL, are defined in this repo's `GLOSSARY.md` instead. The links from `OPENURCL.md`
+  to URCL's documents are pinned to that commit until the Specification gets a version
+  (urcl-ypp).
 
 [urcl-adr-0008]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/docs/adr/0008-a-schema-can-be-in-any-format.md

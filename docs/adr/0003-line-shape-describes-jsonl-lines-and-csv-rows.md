@@ -18,8 +18,8 @@ content and its `itemSchema` each item.
 
 `csv` gets no field of its own. The same output is both a whole table and a series of rows,
 so `shape` describes the first and `line-shape` the second, and a Schema gives either or
-both (urcl-7pr). A Shape matters more for `csv` than for the other Formats: every cell is
-text, and a Shape gives back the types that the cells lose. `shape` describes the output in
+both (urcl-7pr). Under `csv` every cell is text, and a Shape gives back the types that the
+cells lose. `shape` describes the output in
 every Format but `jsonl`, and there it is not matched against the array of the lines.
 
 ## Considered options
@@ -39,6 +39,7 @@ every Format but `jsonl`, and there it is not matched against the array of the l
 - A `line-shape` cannot say how many lines there are or in which order they come.
 - A Schema that lists `csv` beside a `line-shape` has that `line-shape` describe the rows
   too.
+- Every OpenURCL Schema that conformed still does, and `openurcl` stays `"0.1"`.
 
 [reserved-flags]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/RESERVED-FLAGS.md
 [urcl-adr-0011]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/docs/adr/0011-jsonl-is-the-stream-format-under-the-same-rules.md

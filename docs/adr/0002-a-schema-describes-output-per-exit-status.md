@@ -60,7 +60,9 @@ Formats: with Shapes per exit status, listing it in `flags` states the Formats o
 6 of `OPENURCL.md` then checks it as any `enum` Flag, and the conformance rules that its
 node is an `enum`, not `repeatable` and has no empty value make every refusal of `format` in
 [`RESERVED-FLAGS.md`][reserved-flags], section 3.2 a command line the Schema does not
-describe. Where `format` is not given, the CLI acts as if `--format=text` were given, on
+describe. Where `format` is refused there, standard output is empty (`SPEC.md`, section
+4.2), so no Shape applies. Where `format` is not given, the CLI acts as if `--format=text`
+were given, on
 every Action (section 3.1 there), so the `format` node has no `default`, and its `required`
 is `true` exactly where `text` is not among its `values`, which makes `format` not given
 there a command line the Schema does not describe too (`OPENURCL.md`, sections 3.5 and 5).
