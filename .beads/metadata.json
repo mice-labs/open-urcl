@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "open_urcl",
+  "project_id": "44d5c1f1-ac77-4d4f-b7e6-08bea0853050"
+}

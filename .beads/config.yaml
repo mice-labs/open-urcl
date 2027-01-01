@@ -1,0 +1,4 @@
+sync:
+    remote: "git+https://github.com/mice-labs/open-urcl.git"
+agents:
+    file: CLAUDE.md
