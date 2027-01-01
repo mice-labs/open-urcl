@@ -35,8 +35,8 @@ version is still open (urcl-ypp).
 
 - Only the name, the file name and the root field change. A Schema that conformed conforms
   again once its field `urcl-schema` is renamed `openurcl`; the version stays `"0.1"`.
-- Label, Shape and Status node stay in `GLOSSARY.md`, under a heading for OpenURCL, which
-  marks the terms that move with it if it moves.
+- Label, Shape and Status node are OpenURCL's terms, and are defined in this repo's
+  `GLOSSARY.md` beside OpenURCL.
 - A document in one of the OpenCLI formats is not one in OpenURCL. Whether it is a Schema
   depends on whether it describes command lines for one CLI, as for any format.
 
@@ -46,7 +46,9 @@ version is still open (urcl-ypp).
   history carried over. The decision text above no longer says it stays in urcl for now. The
   reasons: room for tooling and a CLI specific to OpenURCL, and to make way for a second
   Schema format, defined in Smithy, which gets a repo of its own. The name, the file name
-  and the root field `openurcl` are unchanged, and `openurcl` stays `"0.1"`. The links from
+  and the root field `openurcl` are unchanged, and `openurcl` stays `"0.1"`. Label, Shape
+  and Status node, which urcl's glossary kept under a heading for OpenURCL, are defined in
+  this repo's `GLOSSARY.md` instead. The links from
   `OPENURCL.md` to URCL's documents are pinned to that commit until urcl-ypp gives the
   Specification a version (open-urcl-8zb).
 

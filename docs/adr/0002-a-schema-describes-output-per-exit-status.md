@@ -5,9 +5,9 @@ status: accepted
 # A Schema describes output per exit status
 
 Originally urcl ADR 0005, imported from urcl commit 141e577. Only the parts that define the
-Schema format are kept here. The rules of URCL that it rests on are not restated: where this
-text relies on one, it cites `RESERVED-FLAGS.md` or `SPEC.md` at that commit, and the
-history of urcl ADR 0005's amendments stays there.
+format of the Schema, OpenURCL, are kept here. The rules of URCL that it rests on are not
+restated: where this text relies on one, it cites `RESERVED-FLAGS.md` or `SPEC.md` at that
+commit, and the history of urcl ADR 0005's amendments stays there.
 
 A Caller that reads a Schema should be able to tell what an Action prints, so that it can
 parse the result and generate code for it. So an Action node gains one optional field,
@@ -21,14 +21,16 @@ A Status node can give a second Shape of each line or row, `line-shape`
 ([ADR 0003](0003-line-shape-describes-jsonl-lines-and-csv-rows.md)).
 
 A Shape is given per exit status, not per Format, because `format` chooses only the
-serialisation and every Format of an Action carries the same data
-([`RESERVED-FLAGS.md`][reserved-flags], section 3.1), so one Shape describes it whichever
-Format is given. Under `json`, `yaml` and `toon` standard output holds one document whose
-value matches the Shape; under a value of the CLI's own the Shape describes the data that
-Format holds, and the `description` of the `format` Flag says how the Format carries it;
-under `text` the Shape describes the data the text should hold, which has no form to check
-against it. Meanings of statuses are stated per Action, as OpenAPI states a description per
-response, not in one map at the root.
+serialisation and a CLI SHOULD write the same data whichever Format is given
+([`RESERVED-FLAGS.md`][reserved-flags], section 3.1: that already holds between `json`,
+`yaml`, `toon` and `jsonl`, and is a SHOULD for `csv`, `text` and a CLI's own Formats), so
+one Shape describes it in every Format but `jsonl`, which `line-shape` describes. Under
+`json`, `yaml` and `toon` standard output holds one document whose value matches the
+Shape; under a value of the CLI's own the Shape describes the data that Format holds, and
+the `description` of the `format` Flag says how the Format carries it; under `text` the
+Shape describes the data the text should hold, which has no form to check against it.
+Meanings of statuses are stated per Action, as OpenAPI states a description per response,
+not in one map at the root.
 
 The key `default` in `statuses` describes every exit status the Action does not list, 0
 included, as OpenAPI's `default` response covers every response not declared; an Action
@@ -75,23 +77,19 @@ part in which command lines a Schema describes.
 - **Shapes per value of `format`, as OpenAPI keys response content by media type.** This was
   the first form of this decision: an `output` map keyed by the values of `format`, each
   entry holding Shapes by exit status. Dropped once `format` was settled to choose only the
-  serialisation: every Format then carries the same data, so the Shapes said the same thing
-  once per value of `format`, with no conformance rule able to check that they agreed, since
-  whether two JSON Schemas are equivalent cannot be checked in general (urcl-ezr).
+  serialisation: a CLI then SHOULD write the same data in every Format, so the Shapes said
+  the same thing once per value of `format`, with no conformance rule able to check that
+  they agreed, since whether two JSON Schemas are equivalent cannot be checked in general.
+  It also left output without `format` with no Shape at all, since it was then in no value
+  of `format` (urcl-ezr).
 - **`formats`, a map on the Action of the values of `format` it offers, with `format` left
   out of `flags`.** Dropped for `format` in `flags`: the objection to listing `format`
   there, that the Formats would be stated twice, fell away once Shapes were per exit
   status, and a separate map gave `format` rules of its own that an `enum` Flag already has
   (urcl-ezr).
-- **Output without `format` in a Format with no name, which no Schema can state.** Rejected
-  for the reserved value `text`: a Caller could not ask for the text by name (urcl-ezr).
-- **`text` without `format` even on an Action that does not offer it.** Rejected: the Caller
-  would get output in a Format it cannot ask for; `format` is required there instead
-  (urcl-ezr).
-- **A Format of each Action's own where `format` is not given, stated by the `default` of
-  its `format` node or by the first of its `values`.** Withdrawn: a Caller then needed the
-  Schema to know what Format it gets without `format`, and the order of `values` had a
-  meaning no other `enum` has (urcl-ezr).
+- **The `default` of the `format` node, or the first of its `values`, stating a Format
+  where `format` is not given.** Withdrawn: the order of `values` had a meaning no other
+  `enum` has (urcl-ezr).
 - **The Format nested inside the status, as OpenAPI does.** Rejected: with one Shape per
   exit status there is nothing per Format left to nest.
 - **One Shape per Action, as Smithy has.** Smithy gives an operation one output shape and
@@ -117,7 +115,9 @@ part in which command lines a Schema describes.
   Schema's inside a Shape, as an OpenAPI 3.1 document does.
 - A tool that copies referenced values into one document has to rewrite the `$ref`s of the
   Shapes it moves, since each keeps the base of the file it was written in.
-- A CLI whose Formats carry different data on one exit status cannot be described exactly by
-  a Schema, which has one `shape` per exit status.
+- One `shape` per exit status builds on the SHOULD that a CLI write the same data whichever
+  Format is given ([`RESERVED-FLAGS.md`][reserved-flags], section 3.1), which is a SHOULD
+  for `csv`, `text` and a CLI's own Formats, so a CLI whose Formats carry different data on
+  one exit status cannot be described exactly by a Schema (urcl-ezr).
 
 [reserved-flags]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/RESERVED-FLAGS.md

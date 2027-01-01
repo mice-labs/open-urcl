@@ -8,16 +8,19 @@ Originally the OpenURCL paragraphs of urcl ADR 0011 and urcl ADR 0012, and the r
 `row-shape` option of the latter, imported from urcl commit 141e577. What `jsonl` and `csv`
 are, and what they do on failure, is URCL's and is defined in
 [`RESERVED-FLAGS.md`][reserved-flags], sections 3.1 and 3.4; it is not restated here. See
-[urcl ADR 0011][urcl-adr-0011] and [urcl ADR 0012][urcl-adr-0012] for why URCL reserves them.
+[urcl ADR 0011][urcl-adr-0011] and [urcl ADR 0012][urcl-adr-0012] for why URCL reserves
+them.
 
 A Status node describes `jsonl` with a field apart from `shape`, `line-shape`, which each
-line matches. OpenAPI 3.2 makes the same split for formats such as `application/jsonl`: its
-`schema` covers the whole content and its `itemSchema` each item.
+line matches, because a Caller reads `jsonl` a line at a time (urcl-dxf). OpenAPI 3.2 makes
+the same split for formats such as `application/jsonl`: its `schema` covers the whole
+content and its `itemSchema` each item.
 
 `csv` gets no field of its own. The same output is both a whole table and a series of rows,
 so `shape` describes the first and `line-shape` the second, and a Schema gives either or
-both. `shape` describes the output in every Format but `jsonl`, and there it is not matched
-against the array of the lines.
+both (urcl-7pr). A Shape matters more for `csv` than for the other Formats: every cell is
+text, and a Shape gives back the types that the cells lose. `shape` describes the output in
+every Format but `jsonl`, and there it is not matched against the array of the lines.
 
 ## Considered options
 
