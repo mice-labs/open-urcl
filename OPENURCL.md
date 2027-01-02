@@ -3,7 +3,7 @@
 Status: draft. No tool has been built against this format yet.
 
 Links to URCL's documents are pinned to urcl commit
-[`141e577`](https://github.com/mice-labs/urcl/tree/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846).
+[`6ae8f12`](https://github.com/mice-labs/urcl/tree/6ae8f1249f3c1be588b0726ed3b364a7296904aee61c949be1537ae5613962c9).
 
 ## 1. Introduction
 
@@ -11,13 +11,14 @@ This document defines OpenURCL, one format for a Schema. URCL allows any number 
 and the Specification names none. In this document, a Schema is one in this format.
 
 A Schema describes command lines for one CLI. The Specification ([`SPEC.md`][spec]) gives
-every conforming command line one Parse without any knowledge of the CLI; a Schema adds that
-knowledge. It says which Collections, Actions and Flags the CLI has, and so which Segments
-of a Path are Collections and which are Ids, and, for each Action, which values of `format`
-it offers, what some or all of its exit statuses mean and what data standard output holds on
-them. A Schema can be used by a CLI, a CLI gateway included, to refuse command lines it does
-not describe, to document a CLI, and to generate code that builds or checks its command
-lines. A Schema takes no part in finding the Parse (Specification, section 3.2).
+every conforming command line one reading, a Path, an Action and Flags, without any
+knowledge of the CLI; a Schema adds that knowledge. It says which Collections, Actions and
+Flags the CLI has, and so which Segments of a Path are Collections and which are Ids, and,
+for each Action, which values of `format` it offers, what some or all of its exit statuses
+mean and what data standard output holds on them. A Schema can be used by a CLI, a CLI
+gateway included, to refuse command lines it does not describe, to document a CLI, and to
+generate code that builds or checks its command lines. A Schema takes no part in finding the
+Path, Action and Flags (Specification, section 3.2).
 
 This document defines three things:
 
@@ -34,11 +35,12 @@ obtains one, and when a program reads or checks one are outside this document. A
 refuse a command line, so refusing by a Schema needs no rule of its own; the exit statuses
 are the Specification's (section 4.2), and section 6 says which of them fits each outcome.
 
-A Schema covers the command line and what an Action prints: the values of `format` it offers
-(section 3.5), the meaning of an exit status (section 3.4), and the Shape of the data
-standard output holds on an exit status (section 3.8). It says nothing about standard input
-or standard error. A Schema does not say what an Action does: no Action is marked as leaving
-Resources unchanged, and none is built in, `help` and `version` included.
+A Schema covers the Arguments of a command line and what an Action prints: the values of
+`format` it offers (section 3.5), the meaning of an exit status (section 3.4), and the Shape
+of the data standard output holds on an exit status (section 3.8). It says nothing about the
+program (section 6), standard input or standard error. A Schema does not say what an Action
+does: no Action is marked as leaving Resources unchanged, and none is built in, `help` and
+`version` included.
 
 Capitalised terms are defined in [`GLOSSARY.md`](GLOSSARY.md) or in [urcl's
 glossary][urcl-glossary]. In this document a field is one name and value pair of a JSON
@@ -216,7 +218,7 @@ output (section 3.2 there, and Specification, section 4.2). Both are rules of se
 ### 3.6 Types
 
 A type is one of four strings. It says which values an Id or a Flag value can have, over the
-octets of the token as the Parse gives them.
+octets of the token as given (Specification, section 3.3).
 
 | Type | Matches |
 |---|---|
@@ -465,8 +467,8 @@ nothing else.
 
 ## 6. What a Schema describes
 
-The procedure below, run with a conforming Schema on the Parse of a conforming command line
-(Specification, section 3.3), ends in one of three outcomes:
+The procedure below, run with a conforming Schema on the Path, Action and Flags of a
+conforming command line (Specification, section 3.3), ends in one of three outcomes:
 
 - **described**: the Schema describes the command line;
 - **Path not described**: the Schema does not describe the Path;
@@ -492,10 +494,10 @@ finds nothing there.
      its Label is that Id node's `label`. Where it does not match, the outcome is "Path not
      described";
    - at a Collection node with neither field, the outcome is "Path not described".
-3. Look in the `actions` of the node reached for the Action of the Parse. Where it is not
-   there, the outcome is "Action or Flags not described".
-4. Look in that Action node's `flags` for each Flag name in the Parse, where an Action node
-   whose `flags` does not list `format` is read as section 3.5 reads it. The outcome is
+3. Look in the `actions` of the node reached for the Action. Where it is not there, the
+   outcome is "Action or Flags not described".
+4. Look in that Action node's `flags` for each Flag name given, where an Action node whose
+   `flags` does not list `format` is read as section 3.5 reads it. The outcome is
    "Action or Flags not described" where, for any of them:
    - the name is not there;
    - the name has more than one occurrence and the Flag node's `repeatable` is not `true`;
@@ -503,7 +505,7 @@ finds nothing there.
    - the Flag node has a `type` and an occurrence has no value, or has a value that does not
      match the type.
 5. Where the Action node's `flags` has a Flag node whose `required` is `true` and whose Flag
-   name is not in the Parse, the outcome is "Action or Flags not described".
+   name is not given, the outcome is "Action or Flags not described".
 6. The outcome is "described".
 
 `format` is checked as any `enum` Flag is. The Formats an Action offers are the `values` of
@@ -526,6 +528,11 @@ Step 2 is also what the Schema says each Segment of a described command line is:
 Collection, or an Id with its Label, and never both. A `description`, wherever it is, the
 `default` of a Flag node and `statuses` take no part in the procedure, so two conforming
 Schemas that differ only in these describe the same command lines.
+
+The program of a command line takes no part in the procedure either, and `cli` is not
+compared with it: `snailbox inbox help` and `./snailbox inbox help` have the same outcome. A
+Schema does not say which programs are its CLI, so whoever uses one has to know that from
+elsewhere.
 
 ## 7. Example
 
@@ -662,7 +669,7 @@ gives no Shape. Where `limit` is not given, `list` acts on `50`, written as a JS
 
 Described:
 
-| Command line | What the Segments are |
+| Arguments | What the Segments are |
 |---|---|
 | `help` | (empty Path) |
 | `inbox help` | Collection |
@@ -675,7 +682,7 @@ Described:
 
 Not described:
 
-| Command line | Why |
+| Arguments | Why |
 |---|---|
 | `inbox bob help` | the Member node of `inbox` lists no Action `help` |
 | `inbox bob message list --state=archived` | `archived` is not one of the `values` of `state` |
@@ -726,7 +733,7 @@ The same holds for what a Schema says an Action prints. A Caller cannot rely on 
 on the `description` of a Status node more than on the rest of the Schema. A CLI gateway may
 check what the CLI behind it prints against a Shape, but nothing requires it to.
 
-[spec]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/SPEC.md
-[reserved-flags]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/RESERVED-FLAGS.md
-[urcl-glossary]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/GLOSSARY.md
-[urcl-adr-0002]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/docs/adr/0002-a-collection-holds-collections-or-members.md
+[spec]: https://github.com/mice-labs/urcl/blob/6ae8f1249f3c1be588b0726ed3b364a7296904aee61c949be1537ae5613962c9/SPEC.md
+[reserved-flags]: https://github.com/mice-labs/urcl/blob/6ae8f1249f3c1be588b0726ed3b364a7296904aee61c949be1537ae5613962c9/RESERVED-FLAGS.md
+[urcl-glossary]: https://github.com/mice-labs/urcl/blob/6ae8f1249f3c1be588b0726ed3b364a7296904aee61c949be1537ae5613962c9/GLOSSARY.md
+[urcl-adr-0002]: https://github.com/mice-labs/urcl/blob/6ae8f1249f3c1be588b0726ed3b364a7296904aee61c949be1537ae5613962c9/docs/adr/0002-a-collection-holds-collections-or-members.md

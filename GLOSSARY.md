@@ -34,4 +34,4 @@ The part of a Schema in OpenURCL that says what one exit status of an Action mea
 reference can give one on many Actions.
 _Avoid_: response, status code
 
-[urcl-glossary]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/GLOSSARY.md
+[urcl-glossary]: https://github.com/mice-labs/urcl/blob/6ae8f1249f3c1be588b0726ed3b364a7296904aee61c949be1537ae5613962c9/GLOSSARY.md
