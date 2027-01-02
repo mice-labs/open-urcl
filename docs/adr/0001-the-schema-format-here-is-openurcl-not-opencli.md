@@ -51,5 +51,13 @@ version is still open (urcl-ypp).
   OpenURCL, are defined in this repo's `GLOSSARY.md` instead. The links from `OPENURCL.md`
   to URCL's documents are pinned to that commit until the Specification gets a version
   (urcl-ypp).
+- 2027-01-02: the links from `OPENURCL.md` and `GLOSSARY.md` to URCL's documents are now
+  pinned to urcl commit 6ae8f12, and move when OpenURCL follows a change in urcl, without
+  waiting for the Specification to get a version. At that commit a command line includes the
+  program, the tokens after it are the Arguments, and the term Parse is gone
+  (open-urcl-rqn). The ADRs here were written with "command line" meaning the Arguments;
+  their decisions hold as they are, and their own links stay on 141e577, the commit they
+  were imported from. The same Schemas conform and describe the same Arguments, so
+  `openurcl` stays `"0.1"`.
 
 [urcl-adr-0008]: https://github.com/mice-labs/urcl/blob/141e577a88e1cddb97d072b9d8c6d8819f11532bb6b72097bf87ef2d9a158846/docs/adr/0008-a-schema-can-be-in-any-format.md
