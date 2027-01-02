@@ -12,6 +12,12 @@ The format for a Schema that `OPENURCL.md` defines, which also describes what Ac
 It is one format among any number.
 _Avoid_: OpenCLI, URCL Schema format, the Schema format
 
+**Conforming**:
+Of a Schema in OpenURCL: meeting every rule of `OPENURCL.md`, section 5. Of a Shape: meeting
+the rules of section 3.8 there. Of anything else, such as a command line or a CLI, the word
+has the meaning urcl's glossary gives it.
+_Avoid_: compliant, valid
+
 **Label**:
 The word a Schema in OpenURCL gives to the Ids at one position in a Path, such as `owner`
 for `bob` in `inbox bob`.
